@@ -1,7 +1,7 @@
 import fs from 'fs';
 import { app, dialog, nativeTheme } from 'electron';
 import { getAppRootDir, getConfigPath } from '../../shared/constants';
-import type { AppConfig } from '../../shared/types';
+import type { AppConfig, AppLanguage } from '../../shared/types';
 import { ensureDirSync, readJsonFile, writeJsonFile } from '../utils/fsx';
 
 const DEFAULT_CONFIG: AppConfig = {
@@ -9,6 +9,13 @@ const DEFAULT_CONFIG: AppConfig = {
     language: 'en', // fallback to English
     darkMode: false, // fallback to light mode
 };
+
+/**
+ * Normalize a stored language value to a supported UI language, falling back to English
+ */
+export function toAppLanguage(language: string | undefined): AppLanguage {
+    return language === 'ja' ? 'ja' : 'en';
+}
 
 export function ensureAppDirectories() {
     ensureDirSync(getAppRootDir());

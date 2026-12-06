@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- The language chosen in Settings is now applied and kept. It no longer switches back to the OS language right after saving or when the app restarts.
+- The light/dark theme chosen in Settings is now kept after restarting the app instead of following the OS setting again.
+
 ## [v0.3.1] - 2026-06-05
 
 ### Fixed

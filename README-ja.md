@@ -15,7 +15,7 @@ Windows / macOS / Linux を念頭に設計されています。
 ## 対応OS
 
 - Windows 11（WSL 考慮）
-- macOS 10.15+
+- macOS 13+
 - Linux (Debian系/RHEL系)
 
 注記: 本プロジェクトは Windows ではコード署名を行っていません。SmartScreen が警告を表示する場合は「詳細情報」→「実行」を選択してください。

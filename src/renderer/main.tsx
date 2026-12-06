@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { CssBaseline, Box, Snackbar, Alert } from '@mui/material';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
-import './i18n/config';
+import i18n from './i18n/config';
 import TitleBar from './components/TitleBar';
 import MessageDialog from './components/MessageDialog';
 import RestoreConfirmDialog from './components/RestoreConfirmDialog';
@@ -21,7 +21,7 @@ import { ScriptDialog } from './components/ScriptDialog';
 import type { ManagerId, VSCodeId, MergedPackageItem, AppTheme, AppInfo } from '@shared/types';
 
 function App() {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const { dialogState, showYesNo, handleClose, handleResult } = useMessageDialog();
     const { restoreConfirmState, currentConflict, showConflicts, handleRestoreConfirmResult } = useRestoreConfirm();
 
@@ -73,7 +73,7 @@ function App() {
             setInfo(appInfo);
             i18n.changeLanguage(appInfo.language);
         });
-    }, [setConfig, setView, setInfo, i18n]);
+    }, [setConfig, setView, setInfo]);
 
     // Detect managers
     React.useEffect(() => {
@@ -762,7 +762,7 @@ function App() {
 
             return true;
         },
-        [info, i18n, setInfo]
+        [info, setInfo]
     );
 
     const muiTheme = React.useMemo(

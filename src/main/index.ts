@@ -1,7 +1,7 @@
 import path from 'path';
 import { app, BrowserWindow, nativeTheme, ipcMain } from 'electron';
 import { registerIpcHandlers } from './ipc/index';
-import { ensureAppDirectories, loadConfig } from './services/config';
+import { ensureAppDirectories, loadConfig, saveConfig, toAppLanguage } from './services/config';
 import { setupConsoleBridge, setMainWindow } from './utils/console-bridge';
 import { fixPathOnMacOS } from './utils/exec';
 import { initializeUpdater, scheduleStartupCheck, isUpdateInstalling } from './services/updater';
@@ -64,7 +64,8 @@ app.whenReady().then(async () => {
     setupConsoleBridge();
 
     ensureAppDirectories();
-    loadConfig(); // ensure exists
+    const initialConfig = loadConfig();
+    nativeTheme.themeSource = initialConfig.darkMode ? 'dark' : 'light';
     registerIpcHandlers();
     // App info & window control IPCs
     ipcMain.handle('app:getInfo', async () => {
@@ -73,7 +74,7 @@ app.whenReady().then(async () => {
         return {
             name: app.getName() || pkg.name || 'App Backup Restore',
             version: pkg.version || app.getVersion(),
-            language: (app.getLocale().startsWith('ja') ? 'ja' : 'en') as 'ja' | 'en',
+            language: toAppLanguage(loadConfig().language),
             theme: nativeTheme.shouldUseDarkColors ? 'dark' : 'light',
             os: process.platform as 'win32' | 'darwin' | 'linux',
         };
@@ -81,12 +82,14 @@ app.whenReady().then(async () => {
 
     ipcMain.handle('app:setTheme', (_e, theme: 'light' | 'dark' | 'system') => {
         nativeTheme.themeSource = theme;
+        saveConfig({ ...loadConfig(), darkMode: nativeTheme.shouldUseDarkColors });
         return { theme };
     });
 
     ipcMain.handle('app:setLanguage', (_e, lang: 'ja' | 'en') => {
-        // Persist later into config if needed
-        return { language: lang };
+        const language = toAppLanguage(lang);
+        saveConfig({ ...loadConfig(), language });
+        return { language };
     });
 
     ipcMain.handle('window:minimize', () => {

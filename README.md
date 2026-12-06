@@ -15,7 +15,7 @@ Designed with Windows / macOS / Linux in mind.
 ## Supported OS
 
 - Windows 11 (WSL aware)
-- macOS 10.15+
+- macOS 13+
 - Linux (Debian-based / RHEL-based)
 
 Note: This project is not code-signed on Windows. If SmartScreen displays a warning, click "More info" → "Run anyway".
