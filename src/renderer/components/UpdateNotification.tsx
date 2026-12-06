@@ -138,11 +138,7 @@ export const UpdateNotification: React.FC = () => {
     };
 
     return (
-        <Snackbar
-            open
-            anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
-            autoHideDuration={null}
-        >
+        <Snackbar open anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} autoHideDuration={null}>
             {renderContent()}
         </Snackbar>
     );

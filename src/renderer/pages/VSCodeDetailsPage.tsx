@@ -303,7 +303,11 @@ export const VSCodeDetailsPage: React.FC<VSCodeDetailsPageProps> = ({
                                                 </ListItemIcon>
                                                 <ListItemText
                                                     primary={
-                                                        <Stack direction='row' spacing={1} sx={{ alignItems: 'center' }}>
+                                                        <Stack
+                                                            direction='row'
+                                                            spacing={1}
+                                                            sx={{ alignItems: 'center' }}
+                                                        >
                                                             <Typography>{it.name}</Typography>
                                                             <Typography
                                                                 variant='caption'

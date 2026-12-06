@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [v0.3.2] - 2026-12-06
+
 ### Fixed
 
 - The language chosen in Settings is now applied and kept. It no longer switches back to the OS language right after saving or when the app restarts.
